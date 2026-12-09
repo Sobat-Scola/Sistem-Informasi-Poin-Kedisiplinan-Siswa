@@ -1,0 +1,25 @@
+{
+  "name": "sistem-informasi-poin-kedisiplinan-siswa",
+  "version": "1.0.0",
+  "description": "Swagger UI untuk dokumentasi API Sistem Informasi Poin Kedisiplinan Siswa",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sobat-Scola/Sistem-Informasi-Poin-Kedisiplinan-Siswa.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Sobat-Scola/Sistem-Informasi-Poin-Kedisiplinan-Siswa/issues"
+  },
+  "homepage": "https://github.com/Sobat-Scola/Sistem-Informasi-Poin-Kedisiplinan-Siswa#readme",
+  "dependencies": {
+    "express": "^4.22.3",
+    "swagger-ui-express": "^5.0.1"
+  }
+}
