@@ -19,7 +19,11 @@
   },
   "homepage": "https://github.com/Sobat-Scola/Sistem-Informasi-Poin-Kedisiplinan-Siswa#readme",
   "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
     "express": "^4.22.3",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.26.2",
     "swagger-ui-express": "^5.0.1"
   }
 }

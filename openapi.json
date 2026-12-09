@@ -1,0 +1,70 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "API Manajemen Poin Pelanggaran & Surat Peringatan Siswa",
+    "description": "Dokumentasi REST API Backend untuk pengelolaan poin pelanggaran siswa oleh Guru Piket dan Guru BK. Gunakan akun contoh NIP `198504122010011005` dan password `password` pada endpoint login, lalu tempel token pada tombol **Authorize**.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Server Pengembangan Lokal Node.js"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Masukkan token JWT yang didapat dari endpoint POST /api/auth/login"
+      }
+    },
+    "schemas": {
+      "LoginRequest": {
+        "type": "object",
+        "required": ["nip", "password"],
+        "properties": {
+          "nip": {
+            "type": "string",
+            "example": "198504122010011005"
+          },
+          "password": {
+            "type": "string",
+            "example": "password"
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/api/auth/login": {
+      "post": {
+        "tags": ["Autentikasi"],
+        "summary": "Login Guru Piket atau Guru BK",
+        "description": "Autentikasi menggunakan NIP dan password untuk menghasilkan token JWT beserta masa berlakunya.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Login berhasil dan token JWT diterbitkan"
+          },
+          "400": {
+            "description": "Validasi gagal (NIP atau password kosong)"
+          },
+          "401": {
+            "description": "NIP tidak ditemukan atau password salah"
+          }
+        }
+      }
+    }
+  }
+}
