@@ -65,6 +65,49 @@
           }
         }
       }
+    },
+    "/api/siswa": {
+      "get": {
+        "tags": ["Data Siswa"],
+        "summary": "Menampilkan seluruh data siswa dengan filter opsional",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "kelas",
+            "in": "query",
+            "required": false,
+            "description": "Filter berdasarkan nama kelas (contoh: XII RPL 1)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status_sp",
+            "in": "query",
+            "required": false,
+            "description": "Filter berdasarkan status SP (aman, sp1, atau sp2)",
+            "schema": {
+              "type": "string",
+              "enum": ["aman", "sp1", "sp2"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Daftar siswa berhasil diambil"
+          },
+          "400": {
+            "description": "Parameter filter status_sp tidak valid"
+          },
+          "401": {
+            "description": "Token JWT tidak valid atau tidak disertakan"
+          }
+        }
+      }
     }
   }
 }
