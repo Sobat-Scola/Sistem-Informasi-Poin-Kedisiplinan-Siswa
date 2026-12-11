@@ -1,8 +1,7 @@
 import jwt from 'jsonwebtoken';
+import { JWT_SECRET } from '../config/auth.js';
 
 export const wajibLogin = (req, res, next) => {
-  const JWT_SECRET = process.env.JWT_SECRET || 'kunci_rahasia_scola_backend_2026_super_aman';
-
   const headerAuth = req.headers.authorization || '';
   const cocok = headerAuth.match(/^Bearer\s+(\S+)$/i);
 

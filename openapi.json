@@ -23,7 +23,7 @@
         "required": ["nip", "password"],
         "properties": {
           "nip": { "type": "string", "example": "198504122010011005" },
-          "password": { "type": "string", "example": "password123" }
+          "password": { "type": "string", "example": "password" }
         }
       },
       "PelanggaranRequest": {

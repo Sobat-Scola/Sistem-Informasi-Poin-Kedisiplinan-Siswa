@@ -18,6 +18,28 @@ app.use((req, res) => {
   });
 });
 
+app.use((err, req, res, next) => {
+  if (err?.type === 'entity.parse.failed' || err instanceof SyntaxError) {
+    return res.status(400).json({
+      status: false,
+      pesan: 'Format JSON pada body permintaan tidak valid.',
+    });
+  }
+
+  if (err?.type === 'entity.too.large') {
+    return res.status(413).json({
+      status: false,
+      pesan: 'Ukuran body permintaan terlalu besar.',
+    });
+  }
+
+  console.error('Kesalahan server:', err);
+  return res.status(500).json({
+    status: false,
+    pesan: 'Terjadi kesalahan pada server.',
+  });
+});
+
 const port = process.env.PORT || 3000;
 app.listen(port, () => {
   console.log(`Server berjalan di http://localhost:${port}`);

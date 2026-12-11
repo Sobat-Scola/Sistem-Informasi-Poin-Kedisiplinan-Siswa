@@ -1,9 +1,7 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import pool from '../config/database.js';
-
-const JWT_SECRET = process.env.JWT_SECRET || 'kunci_rahasia_scola_backend_2026_super_aman';
-const JWT_TTL = 3600; // detik (1 jam), sama seperti FINISHED_VER/main.php
+import { JWT_SECRET, JWT_TTL } from '../config/auth.js';
 
 export const loginGuru = async (req, res) => {
   const input = req.body || {};
